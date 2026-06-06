@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Do You Love Me?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ebebeb;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d63333;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .buttons-container {
+            position: relative;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .footer-name {
+            position: fixed;
+            bottom: 20px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: heartbeat 1s infinite;
+            color: red;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">DO YOU LOVE ME?</h1>
+
+    <div class="buttons-container">
+        <button id="yes-btn">YES</button>
+        <button id="no-btn">REALLY??</button>
+    </div>
+
+    <img id="cat" src="https://media.tenor.com/cat-nodding.gif" alt="Cute Cat" style="width: 300px; margin-top: 20px;">
+
+    <div class="footer-name">
+        eng/Mohamed Elshehat <span class="heart">❤️</span>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const question = document.getElementById('question');
+        const catImg = document.getElementById('cat');
+
+        noBtn.addEventListener('mouseover', () => {
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = 'I LOVE YOU TOO! ❤️';
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            catImg.setAttribute('src', 'https://media.tenor.com/Znx1K2pM74UAAAAi/mocha-bear-hearts.gif');
+        });
+    </script>
+</body>
+</html>
